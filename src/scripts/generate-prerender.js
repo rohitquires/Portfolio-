@@ -290,16 +290,24 @@ function prerenderStaticPages() {
 // Main execution
 console.log('🚀 Starting prerendering...\n');
 
-// Prerender static pages
-console.log('📄 Prerendering static pages...');
-prerenderStaticPages();
-console.log('✅ Static pages prerendered\n');
+try {
+  // Prerender static pages
+  console.log('📄 Prerendering static pages...');
+  prerenderStaticPages();
+  console.log('✅ Static pages prerendered\n');
 
-// Prerender article pages
-console.log('📝 Prerendering articles...');
-const count = prerenderArticles();
-console.log(`✅ Successfully prerendered ${count}/${articleIds.length} articles\n`);
+  // Prerender article pages
+  console.log('📝 Prerendering articles...');
+  const count = prerenderArticles();
+  console.log(`✅ Successfully prerendered ${count}/${articleIds.length} articles\n`);
 
-console.log('🎉 Prerendering complete!');
-console.log('💡 All pages now have SEO-friendly meta tags for social media crawlers.');
-console.log('🤖 Articles are now readable by LLMs and search engines without JavaScript!');
+  console.log('🎉 Prerendering complete!');
+  console.log('💡 All pages now have SEO-friendly meta tags for social media crawlers.');
+  console.log('🤖 Articles are now readable by LLMs and search engines without JavaScript!');
+  
+  // Ensure clean exit with code 0
+  process.exit(0);
+} catch (error) {
+  console.error('❌ Prerendering failed:', error);
+  process.exit(1);
+}
