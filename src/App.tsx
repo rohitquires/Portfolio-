@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { TerminalHero } from './pages/TerminalHero';
 import { Home } from './pages/Home';
 import { Writing } from './pages/Writing';
 import { WritingDetail } from './pages/WritingDetail';
@@ -76,7 +77,8 @@ export default function App() {
       </Helmet>
 
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<TerminalHero />} />
+        <Route path="/home" element={<Home />} />
         <Route path="/writing" element={<Writing />} />
         <Route path="/writing/:id" element={<WritingDetail />} />
         <Route path="/favorites" element={<Favorites />} />

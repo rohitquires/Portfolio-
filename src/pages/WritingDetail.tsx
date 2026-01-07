@@ -262,7 +262,7 @@ export function WritingDetail() {
               <BreadcrumbList className="gap-2">
                 <BreadcrumbItem>
                   <BreadcrumbLink asChild>
-                    <Link to="/" className="flex gap-2 items-center">
+                    <Link to="/home" className="flex gap-2 items-center">
                       <span className="leading-[1.4] text-base">Rohit Boddupalli</span>
                     </Link>
                   </BreadcrumbLink>

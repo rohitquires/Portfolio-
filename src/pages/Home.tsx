@@ -1,17 +1,11 @@
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { Divider } from '../components/Divider';
-import { InlineTerminal } from '../components/TerminalLoader';
 import { useState } from 'react';
 
 export function Home() {
   const [showTooltip, setShowTooltip] = useState(false);
   const [tooltipText, setTooltipText] = useState('Copy email');
-  const [terminalComplete, setTerminalComplete] = useState(false);
-
-  const handleTerminalComplete = () => {
-    setTerminalComplete(true);
-  };
 
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -51,29 +45,23 @@ export function Home() {
           <Header />
         </div>
 
-        {/* Terminal / Profile Picture */}
-        <div className="w-full flex justify-center">
-          <InlineTerminal onComplete={handleTerminalComplete} />
-        </div>
-
         {/* Bio Content */}
-        {terminalComplete && (
-          <div className="font-normal min-w-full relative shrink-0 text-[var(--foreground)] text-lg text-justify flex flex-col gap-4 animate-in fade-in slide-in-from-bottom duration-1000" style={{ animationDelay: '300ms' }}>
-            <p className="leading-[1.4] relative animate-in fade-in slide-in-from-left duration-700" style={{ animationDelay: '500ms' }}>
+        <div className="font-normal min-w-full relative shrink-0 text-[var(--foreground)] text-lg text-justify flex flex-col gap-4 animate-in fade-in slide-in-from-bottom duration-1000" style={{ animationDelay: '100ms' }}>
+          <p className="leading-[1.4] relative animate-in fade-in slide-in-from-left duration-700" style={{ animationDelay: '200ms' }}>
               <span>I'm an aspiring Data Analyst passionate about transforming complex, messy datasets into clear, actionable insights. I specialize in building </span>
               <span className="font-medium italic">interactive dashboards</span>
               <span> and </span>
               <span className="font-medium italic">data visualizations</span>
               <span> that don't just look good, but actually help teams make smarter, faster, data-driven decisions. My work focuses on uncovering patterns, trends, and performance gaps hidden inside large-scale data.</span>
             </p>
-            <p className="leading-[1.4] animate-in fade-in slide-in-from-left duration-700" style={{ animationDelay: '700ms' }}>
+            <p className="leading-[1.4] animate-in fade-in slide-in-from-left duration-700" style={{ animationDelay: '400ms' }}>
               <span>Over time, I've worked on multiple practice and self-initiated analytical projects, where I explored real-world style datasets related to business growth, customer behavior, and operational efficiency. I enjoy working with tools like </span>
               <span className="font-medium italic">Python, SQL, Excel</span>
               <span>, and </span>
               <span className="font-medium italic">BI platforms</span>
               <span> to clean data, automate analysis, and present insights in a way that both technical and non-technical audiences can understand.</span>
             </p>
-            <p className="leading-[1.4] animate-in fade-in slide-in-from-left duration-700" style={{ animationDelay: '900ms' }}>
+            <p className="leading-[1.4] animate-in fade-in slide-in-from-left duration-700" style={{ animationDelay: '600ms' }}>
             <span>I regularly </span>
             <a
               href="/writing"
@@ -85,18 +73,18 @@ export function Home() {
             <span className="font-medium italic">blockchain and data analytics</span>
             <span>. My articles document experiments, mini-case studies, and concepts I'm learning as I continue building in the data ecosystem.</span>
           </p>
-            <p className="leading-[1.4] animate-in fade-in slide-in-from-left duration-700" style={{ animationDelay: '1100ms' }}>
+            <p className="leading-[1.4] animate-in fade-in slide-in-from-left duration-700" style={{ animationDelay: '800ms' }}>
               <span>When I'm not working with data, I love </span>
               <span className="font-medium italic">photography</span>
               <span> and </span>
               <span className="font-medium italic">traveling</span>
               <span>. Capturing moments through a lens and exploring new places has shaped how I look at patterns, stories, and human behavior.</span>
             </p>
-            <p className="leading-[1.4] animate-in fade-in slide-in-from-left duration-700" style={{ animationDelay: '1300ms' }}>
+            <p className="leading-[1.4] animate-in fade-in slide-in-from-left duration-700" style={{ animationDelay: '1000ms' }}>
               <span>I'm always open to conversations about data analytics roles, data science opportunities, blockchain technologies, and collaborations.</span>
             </p>
             
-            <div className="flex flex-col items-center gap-4 mt-6 animate-in fade-in slide-in-from-bottom duration-700" style={{ animationDelay: '1500ms' }}>
+            <div className="flex flex-col items-center gap-4 mt-6 animate-in fade-in slide-in-from-bottom duration-700" style={{ animationDelay: '1200ms' }}>
               <div className="text-center">
                 <span className="text-[var(--foreground)] text-lg">Stay connected with me by tapping on </span>
                 <span
@@ -170,21 +158,16 @@ export function Home() {
               </div>
             </div>
         </div>
-        )}
 
         {/* Divider */}
-        {terminalComplete && (
-          <div className="animate-in fade-in duration-700" style={{ animationDelay: '1500ms' }}>
-            <Divider />
-          </div>
-        )}
+        <div className="animate-in fade-in duration-700" style={{ animationDelay: '1400ms' }}>
+          <Divider />
+        </div>
 
         {/* Footer */}
-        {terminalComplete && (
-          <div className="animate-in fade-in duration-700 w-full" style={{ animationDelay: '1700ms' }}>
-            <Footer />
-          </div>
-        )}
+        <div className="animate-in fade-in duration-700 w-full" style={{ animationDelay: '1600ms' }}>
+          <Footer />
+        </div>
         </div>
       </div>
   );

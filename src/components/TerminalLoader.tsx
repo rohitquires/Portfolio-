@@ -4,21 +4,30 @@ interface InlineTerminalProps {
   onComplete: () => void;
 }
 
+interface TerminalLine {
+  text: string;
+  type: string;
+}
+
 export function InlineTerminal({ onComplete }: InlineTerminalProps) {
-  const [lines, setLines] = useState<string[]>([]);
+  const [lines, setLines] = useState<TerminalLine[]>([]);
   const [currentLineIndex, setCurrentLineIndex] = useState(0);
   const [currentChar, setCurrentChar] = useState(0);
   const [showProfile, setShowProfile] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [showCheckmark, setShowCheckmark] = useState(false);
+  const [namePhase, setNamePhase] = useState<'typing-rokit' | 'pausing' | 'backspacing-rokit' | 'typing-rohit' | 'name-done'>('typing-rokit');
+  const [nameText, setNameText] = useState('');
   const [typoPhase, setTypoPhase] = useState<'typing-wrong' | 'backspacing' | 'typing-correct' | 'done'>('typing-wrong');
   const [typoText, setTypoText] = useState('');
 
+  const rokitText = '> ROKIT 🚀';
+  const rohitText = '> Rohit';
   const wrongText = '> am a data insect';
   const correctText = '> am a data professional ✓';
   
   const commands = [
-    { text: 'rohit@portfolio:~$ whoami', type: 'command', delay: 25 },
+    { text: 'rohit@portfolio:~$ whoami', type: 'command', delay: 15 },
   ];
 
   useEffect(() => {
@@ -37,23 +46,77 @@ export function InlineTerminal({ onComplete }: InlineTerminalProps) {
           setLines(prev => [...prev, { text: fullText, type: command.type }]);
           setCurrentChar(0);
           setCurrentLineIndex(prev => prev + 1);
-        }, 150);
+        }, 80);
         return () => clearTimeout(timer);
       }
     }
     
+    // Handle name typing animation (ROKIT -> Rohit)
+    if (currentLineIndex === commands.length && namePhase !== 'name-done') {
+      if (namePhase === 'typing-rokit') {
+        if (nameText.length < rokitText.length) {
+          const timer = setTimeout(() => {
+            setNameText(rokitText.substring(0, nameText.length + 1));
+          }, 35);
+          return () => clearTimeout(timer);
+        } else {
+          const timer = setTimeout(() => {
+            setNamePhase('pausing');
+          }, 600);
+          return () => clearTimeout(timer);
+        }
+      }
+      
+      if (namePhase === 'pausing') {
+        const timer = setTimeout(() => {
+          setNamePhase('backspacing-rokit');
+        }, 50);
+        return () => clearTimeout(timer);
+      }
+      
+      if (namePhase === 'backspacing-rokit') {
+        if (nameText.length > 2) {
+          const timer = setTimeout(() => {
+            setNameText(nameText.substring(0, nameText.length - 1));
+          }, 30);
+          return () => clearTimeout(timer);
+        } else {
+          const timer = setTimeout(() => {
+            setNamePhase('typing-rohit');
+            setNameText('');
+          }, 50);
+          return () => clearTimeout(timer);
+        }
+      }
+      
+      if (namePhase === 'typing-rohit') {
+        if (nameText.length < rohitText.length) {
+          const timer = setTimeout(() => {
+            setNameText(rohitText.substring(0, nameText.length + 1));
+          }, 35);
+          return () => clearTimeout(timer);
+        } else {
+          const timer = setTimeout(() => {
+            setLines(prev => [...prev, { text: rohitText, type: 'name' }]);
+            setNamePhase('name-done');
+          }, 100);
+          return () => clearTimeout(timer);
+        }
+      }
+    }
+    
     // Handle typo animation
-    if (currentLineIndex === commands.length) {
+    if (currentLineIndex === commands.length && namePhase === 'name-done') {
       if (typoPhase === 'typing-wrong') {
         if (typoText.length < wrongText.length) {
           const timer = setTimeout(() => {
             setTypoText(wrongText.substring(0, typoText.length + 1));
-          }, 50);
+          }, 30);
           return () => clearTimeout(timer);
         } else {
           const timer = setTimeout(() => {
             setTypoPhase('backspacing');
-          }, 800);
+          }, 400);
           return () => clearTimeout(timer);
         }
       }
@@ -62,13 +125,13 @@ export function InlineTerminal({ onComplete }: InlineTerminalProps) {
         if (typoText.length > 2) {
           const timer = setTimeout(() => {
             setTypoText(typoText.substring(0, typoText.length - 1));
-          }, 40);
+          }, 25);
           return () => clearTimeout(timer);
         } else {
           const timer = setTimeout(() => {
             setTypoPhase('typing-correct');
             setTypoText('');
-          }, 300);
+          }, 150);
           return () => clearTimeout(timer);
         }
       }
@@ -77,7 +140,7 @@ export function InlineTerminal({ onComplete }: InlineTerminalProps) {
         if (typoText.length < correctText.length) {
           const timer = setTimeout(() => {
             setTypoText(correctText.substring(0, typoText.length + 1));
-          }, 50);
+          }, 30);
           return () => clearTimeout(timer);
         } else {
           const timer = setTimeout(() => {
@@ -91,20 +154,21 @@ export function InlineTerminal({ onComplete }: InlineTerminalProps) {
                   setShowDetails(true);
                   setTimeout(() => {
                     onComplete();
-                  }, 400);
-                }, 200);
-              }, 300);
-            }, 150);
+                  }, 200);
+                }, 100);
+              }, 150);
+            }, 80);
           }, 300);
           return () => clearTimeout(timer);
         }
       }
     }
-  }, [currentLineIndex, currentChar, typoPhase, typoText]);
+  }, [currentLineIndex, currentChar, namePhase, nameText, typoPhase, typoText]);
 
   const getLineColor = (type: string) => {
     if (type === 'command') return 'text-cyan-400';
     if (type === 'success') return 'text-green-400';
+    if (type === 'name') return 'text-purple-400';
     return 'text-green-300';
   };
 
@@ -113,6 +177,13 @@ export function InlineTerminal({ onComplete }: InlineTerminalProps) {
       return 'text-red-400';
     }
     return 'text-green-400';
+  };
+  
+  const getNameColor = () => {
+    if (namePhase === 'typing-rokit' || namePhase === 'pausing' || namePhase === 'backspacing-rokit') {
+      return 'text-yellow-400 font-bold';
+    }
+    return 'text-purple-400';
   };
 
   return (
@@ -145,7 +216,13 @@ export function InlineTerminal({ onComplete }: InlineTerminalProps) {
                 <span className="w-2 h-4 bg-green-400 inline-block animate-pulse ml-0.5"></span>
               </div>
             )}
-            {currentLineIndex === commands.length && typoPhase !== 'done' && (
+            {currentLineIndex === commands.length && namePhase !== 'name-done' && (
+              <div className={getNameColor()}>
+                {nameText}
+                <span className="w-2 h-4 bg-green-400 inline-block animate-pulse ml-0.5"></span>
+              </div>
+            )}
+            {currentLineIndex === commands.length && namePhase === 'name-done' && typoPhase !== 'done' && (
               <div className={getTypoColor()}>
                 {typoText}
                 <span className="w-2 h-4 bg-green-400 inline-block animate-pulse ml-0.5"></span>
@@ -159,23 +236,18 @@ export function InlineTerminal({ onComplete }: InlineTerminalProps) {
               <div className="flex flex-col items-center gap-2 py-2">
                 {/* Profile Picture with Checkmark */}
                 <div className="relative animate-in zoom-in duration-500">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-20 h-20 rounded-full border-2 border-green-500 opacity-30 animate-spin-slow" style={{animationDuration: '20s'}}></div>
-                  </div>
-                  <div className="relative">
-                    <img 
-                      src="/assets/rohit.png" 
-                      alt="Rohit Boddupalli" 
-                      className="w-16 h-16 rounded-full object-cover border-2 border-green-500 shadow-lg relative z-10"
-                    />
-                    {showCheckmark && (
-                      <div className="absolute -bottom-0.5 -right-0.5 bg-green-500 rounded-full p-0.5 z-20 animate-in zoom-in duration-300">
-                        <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                        </svg>
-                      </div>
-                    )}
-                  </div>
+                  <img 
+                    src="/assets/rohit.png" 
+                    alt="Rohit Boddupalli" 
+                    className="w-16 h-16 rounded-full object-cover border-2 border-green-500 shadow-lg"
+                  />
+                  {showCheckmark && (
+                    <div className="absolute -bottom-0.5 -right-0.5 bg-green-500 rounded-full p-0.5 z-20 animate-in zoom-in duration-300">
+                      <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
+                  )}
                 </div>
                 
                 {/* Professional Details */}

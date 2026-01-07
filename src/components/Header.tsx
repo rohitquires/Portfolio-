@@ -14,7 +14,7 @@ export function Header({ activePage }: HeaderProps = {}) {
   return (
     <div className="content-stretch flex flex-col gap-4 items-start relative shrink-0 w-full">
       {/* Name */}
-      <Link to="/" className="content-stretch flex gap-1 h-[25px] items-center justify-start relative shrink-0 w-full hover:opacity-70 transition-opacity" aria-label="Rohit Boddupalli home">
+      <Link to="/home" className="content-stretch flex gap-1 h-[25px] items-center justify-start relative shrink-0 w-full hover:opacity-70 transition-opacity" aria-label="Rohit Boddupalli home">
         <p className="font-medium leading-[1.4] not-italic relative shrink-0 text-[var(--foreground)] text-xl text-justify text-nowrap whitespace-pre">
           <span className="font-medium">Rohit Boddupalli</span>
         </p>
