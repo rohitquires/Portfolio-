@@ -1,0 +1,33 @@
+# rohitboddupalli.com
+
+Aspiring Data Analyst passionate about turning data into insights.
+
+> https://rohitboddupalli.com
+
+---
+
+## About
+
+I'm Rohit Boddupalli, an Aspiring Data Analyst passionate about uncovering insights from data. I specialize in Python, SQL, Excel, and business intelligence platforms like Tableau and Power BI.
+
+I write about data analytics, data science, and blockchain technology. When not analyzing data, I enjoy photography and traveling.
+
+---
+
+## Navigation
+
+- Home: https://rohitboddupalli.com
+- Writing: https://rohitboddupalli.com/writing
+- Favorites: https://rohitboddupalli.com/favorites
+
+---
+
+## Articles
+
+## Contact
+
+Email: Rohitquires@gmail.com
+LinkedIn: https://www.linkedin.com/in/rohitboddupalli/
+GitHub: https://github.com/rohitquires
+Instagram: https://instagram.com/rohit._.boddupalli
+YouTube: https://www.youtube.com/@RohitBoddupalli
