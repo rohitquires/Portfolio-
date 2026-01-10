@@ -49,20 +49,20 @@ export function TerminalHero() {
 
   return (
     <div 
-      className={`min-h-screen w-full bg-black flex flex-col items-center justify-center p-4 transition-opacity duration-600 ${
+      className={`min-h-screen w-full bg-black flex flex-col items-center justify-center px-3 sm:px-4 py-3 sm:py-8 transition-opacity duration-600 ${
         isTransitioning ? 'opacity-0' : 'opacity-100'
       }`}
       onClick={handleInteraction}
       onDoubleClick={handleEnter}
     >
-      <div className="w-full max-w-[544px] flex flex-col items-center gap-8">
+      <div className="w-full max-w-[544px] flex flex-col items-center gap-3 sm:gap-8">
         {/* Existing Terminal Component */}
         <InlineTerminal onComplete={handleTerminalComplete} />
 
         {/* Prompt Text */}
         {terminalComplete && (
-          <div className="text-center animate-in fade-in duration-700">
-            <p className="text-gray-400 text-lg font-mono animate-blink-fast">
+          <div className="text-center animate-in fade-in duration-700 pb-2">
+            <p className="text-gray-400 text-sm sm:text-lg font-mono animate-blink-fast">
               Press <span className="text-green-400 font-bold">ENTER</span> or <span className="text-green-400 font-bold">DOUBLE TAP</span> to continue
             </p>
           </div>

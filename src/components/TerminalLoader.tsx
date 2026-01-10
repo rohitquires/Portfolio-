@@ -188,7 +188,7 @@ export function InlineTerminal({ onComplete }: InlineTerminalProps) {
 
   return (
     <div className="w-full max-w-md mx-auto">
-      <div className="bg-gray-900 rounded-lg border border-gray-700 overflow-hidden shadow-2xl aspect-square">
+      <div className="bg-gray-900 rounded-lg border border-gray-700 overflow-hidden shadow-2xl md:aspect-square max-h-[75vh] md:max-h-none flex flex-col">
         {/* Terminal Header */}
         <div className="bg-gray-800 px-2 py-1.5 flex items-center gap-2 border-b border-gray-700">
           <div className="flex gap-1">
@@ -202,9 +202,9 @@ export function InlineTerminal({ onComplete }: InlineTerminalProps) {
         </div>
 
         {/* Terminal Body */}
-        <div className="p-4 font-mono text-sm">
+        <div className="p-3 sm:p-4 font-mono text-xs sm:text-sm overflow-y-auto flex-1">
           {/* Loading Commands */}
-          <div className="mb-4 space-y-1">
+          <div className="mb-2 sm:mb-4 space-y-0.5 sm:space-y-1">
             {lines.map((line, idx) => (
               <div key={idx} className={`${getLineColor(line.type)}`}>
                 {line.text}
@@ -232,14 +232,14 @@ export function InlineTerminal({ onComplete }: InlineTerminalProps) {
 
           {/* Profile Content Inside Terminal */}
           {showProfile && (
-            <div className="border-t border-gray-700 pt-2 mt-2">
-              <div className="flex flex-col items-center gap-2 py-2">
+            <div className="border-t border-gray-700 pt-1.5 sm:pt-2 mt-1.5 sm:mt-2">
+              <div className="flex flex-col items-center gap-1.5 sm:gap-2 py-1.5 sm:py-2">
                 {/* Profile Picture with Checkmark */}
                 <div className="relative animate-in zoom-in duration-500">
                   <img 
                     src="/assets/rohit.png" 
                     alt="Rohit Boddupalli" 
-                    className="w-16 h-16 rounded-full object-cover border-2 border-green-500 shadow-lg"
+                    className="w-10 h-10 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-green-500 shadow-lg"
                   />
                   {showCheckmark && (
                     <div className="absolute -bottom-0.5 -right-0.5 bg-green-500 rounded-full p-0.5 z-20 animate-in zoom-in duration-300">
@@ -252,23 +252,23 @@ export function InlineTerminal({ onComplete }: InlineTerminalProps) {
                 
                 {/* Professional Details */}
                 {showDetails && (
-                  <div className="text-center space-y-1.5 w-full animate-in fade-in slide-in-from-bottom duration-700">
+                  <div className="text-center space-y-1 sm:space-y-1.5 w-full animate-in fade-in slide-in-from-bottom duration-700">
                     <div className="space-y-0.5">
-                      <h1 className="text-base font-bold text-green-400 font-mono">rohit_boddupalli_</h1>
-                      <p className="text-xs text-cyan-400">Turning messy data into beautiful insights</p>
+                      <h1 className="text-sm sm:text-base font-bold text-green-400 font-mono">rohit_boddupalli_</h1>
+                      <p className="text-[10px] sm:text-xs text-cyan-400">Turning messy data into beautiful insights</p>
                     </div>
                     
-                    <div className="bg-gray-800 rounded p-2 text-left space-y-0.5 border border-gray-700">
-                      <p className="text-[10px] text-gray-300">
+                    <div className="bg-gray-800 rounded p-1.5 sm:p-2 text-left space-y-0.5 border border-gray-700">
+                      <p className="text-[8px] sm:text-[10px] text-gray-300">
                         <span className="text-green-400">$</span> cat ./about.txt
                       </p>
-                      <p className="text-[10px] text-gray-400 leading-relaxed">
+                      <p className="text-[8px] sm:text-[10px] text-gray-400 leading-snug sm:leading-relaxed">
                         Hey there! 👋 I'm Rohit, an aspiring data analyst who speaks fluent SQL, Python, and Excel (yes, even VLOOKUP). 
                         Currently crunching numbers and making charts prettier than they deserve to be.
                       </p>
                     </div>
 
-                    <div className="flex flex-col gap-0.5 text-[10px] text-gray-400">
+                    <div className="flex flex-col gap-0.5 text-[9px] sm:text-[10px] text-gray-400">
                       <div className="flex items-center justify-center gap-1">
                         <span className="text-green-400">📍</span>
                         <span>Hyderabad, India</span>
